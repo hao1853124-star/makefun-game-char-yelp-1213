@@ -49,6 +49,11 @@ def inspect_save(review: str) -> list[str]:
             glitches.append(f"player habit not called out: {habit}")
     if "leaves me" not in review:
         glitches.append("the character must be the one left waiting")
+    # Habits must escalate in order: skip, hoard, abandon.
+    order = [review.find(h) for h in
+             ("skips every cutscene", "hoards", "leaves me facing a wall")]
+    if order != sorted(order) or -1 in order:
+        glitches.append("habits must escalate: skip, hoard, abandon")
     return glitches
 
 
